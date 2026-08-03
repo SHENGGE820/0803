@@ -2,47 +2,77 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PMC 商品內容頁長度對照</title>
-  <style>
-    *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#eef2f1;color:#343938}
-    .toolbar{min-height:68px;background:#fff;border-bottom:1px solid #dfe5e3;display:flex;align-items:center;gap:10px;padding:10px 18px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-    .toolbar h1{font-size:18px;margin:0 auto 0 0}.toolbar small{color:#6d7673;font-weight:400}.toolbar a,.toolbar button{border:1px solid #cdd5d2;background:#fff;padding:9px 13px;border-radius:4px;color:#343938;text-decoration:none;cursor:pointer;font:inherit}.toolbar .active{background:#08aaa3;color:#fff;border-color:#08aaa3}
-    .compare{height:calc(100% - 68px);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#cbd4d1}.panel{background:#fff;min-width:0;display:grid;grid-template-rows:38px 1fr}.label{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#f7f9f8;border-bottom:1px solid #e1e6e4}.label strong{margin-right:7px}.panel iframe{width:100%;height:100%;border:0;background:#fff}.single .compare{grid-template-columns:1fr}.single .panel.hidden{display:none}
-    @media(max-width:920px){.toolbar small{display:none}.compare{grid-template-columns:1fr;height:auto}.panel{height:calc(100vh - 120px)}.toolbar h1{width:100%;font-size:15px}.toolbar{padding:9px}.toolbar a,.toolbar button{padding:7px 8px;font-size:12px}}
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PMC 百醫生技官網復刻與版面優化 Demo">
+  <title>PMC 百醫生技｜首頁優化 Demo</title>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <div class="toolbar">
-    <h1>PMC 商品內容頁對照 <small>原版長頁 vs 資訊分層縮短版</small></h1>
-    <button class="active" data-mode="both">左右對照</button>
-    <button data-mode="original">只看原版</button>
-    <button data-mode="optimized">只看優化版</button>
-    <a href="original.html" target="_blank">原版全頁</a>
-    <a href="optimized.html" target="_blank">優化全頁</a>
+<div class="announce">全館消費滿 NT$1,500 免運・加入會員享專屬優惠</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">PMC</span><span class="brand-copy"><b>百醫生技</b><small>PMC BIOTECH</small></span></a>
+    <nav class="main-nav" aria-label="主要導覽">
+      <a class="hot" href="products.html">優惠專區</a><a href="products.html">全部商品</a><a href="#needs">依需求選購</a><a href="articles.html">保健專欄</a><a href="about.html">關於百醫</a>
+    </nav>
+    <div class="header-tools"><button class="tool" aria-label="搜尋">⌕</button><button class="tool" aria-label="會員">♙</button><button class="tool" aria-label="收藏">♡</button><button class="tool" aria-label="購物車">▢<span class="cart-count">0</span></button><button class="tool mobile-toggle" aria-label="行動版選單">☰</button></div>
   </div>
-  <div class="compare">
-    <section class="panel original">
-      <div class="label"><strong>原版長頁復刻</strong> 所有內容一次展開</div>
-      <iframe src="original.html" title="原版商品頁"></iframe>
-    </section>
-    <section class="panel optimized">
-      <div class="label"><strong>縮短優化版</strong> 摘要＋收合分層</div>
-      <iframe src="optimized.html" title="優化商品頁"></iframe>
+</header>
+<nav class="mobile-drawer" aria-label="行動版導覽"><a href="products.html">優惠專區</a><a href="products.html">全部商品</a><a href="#needs">依需求選購</a><a href="articles.html">保健專欄</a><a href="about.html">關於百醫</a></nav>
+<main>
+  <div class="hero-wrap">
+    <section class="container hero" aria-label="首頁主視覺">
+      <div class="hero-copy"><p class="eyebrow">PMC BIOTECH</p><h1>從源頭掌握品質<br>給你百倍安心</h1><p>保留原官網配色與內容調性，限制寬螢幕尺寸，讓主視覺在桌機上更平衡。</p><a class="btn" href="products.html">立即選購</a></div>
+      <div class="hero-art"><div class="hero-pack-group"><div class="pack a"></div><div class="pack b"></div><div class="pack c"></div><div class="sale-badge">限時<br>優惠</div></div></div>
     </section>
   </div>
-  <script>
-    const buttons=[...document.querySelectorAll('[data-mode]')];
-    const original=document.querySelector('.panel.original');
-    const optimized=document.querySelector('.panel.optimized');
-    buttons.forEach(button=>button.addEventListener('click',()=>{
-      buttons.forEach(item=>item.classList.remove('active'));
-      button.classList.add('active');
-      const mode=button.dataset.mode;
-      document.body.classList.toggle('single',mode!=='both');
-      original.classList.toggle('hidden',mode==='optimized');
-      optimized.classList.toggle('hidden',mode==='original');
-    }));
-  </script>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">BEST SELLERS</p><h2>熱銷商品</h2><p>商品圖不足的區域統一使用純色示意，不再保留空白或破圖。</p></div>
+      <div class="product-grid">
+        <article class="product-card"><span class="badge">體驗價</span><a href="product.html"><div class="product-photo"><div class="mini-pack">PMC</div></div><h3>關關膠原胜肽粉｜30包｜單盒</h3><div class="price">NT$990 <del>NT$1,800</del></div></a><div class="card-actions"><a class="btn outline" href="product.html">查看商品</a><button class="btn" data-add-cart>加入購物車</button></div></article>
+        <article class="product-card"><span class="badge">限時優惠</span><a href="product.html"><div class="product-photo"><div class="mini-pack">PMC</div></div><h3>水解膠原胜肽粉｜30包｜單盒</h3><div class="price">NT$770 <del>NT$1,100</del></div></a><div class="card-actions"><a class="btn outline" href="product.html">查看商品</a><button class="btn" data-add-cart>加入購物車</button></div></article>
+        <article class="product-card"><span class="badge">熱門</span><a href="product.html"><div class="product-photo"><div class="mini-pack">PMC</div></div><h3>金盞花萃取葉黃素複方果凍｜15條</h3><div class="price">NT$605 <del>NT$1,100</del></div></a><div class="card-actions"><a class="btn outline" href="product.html">查看商品</a><button class="btn" data-add-cart>加入購物車</button></div></article>
+        <article class="product-card"><a href="product.html"><div class="product-photo"><div class="mini-pack">PMC</div></div><h3>海藻鈣複方膠囊｜60顆</h3><div class="price">NT$1,100</div></a><div class="card-actions"><a class="btn outline" href="product.html">查看商品</a><button class="btn" data-add-cart>加入購物車</button></div></article>
+      </div>
+      <div style="text-align:center;margin-top:34px"><a class="btn ghost" href="products.html">查看全部商品</a></div>
+    </div>
+  </section>
+
+  <section class="section soft" id="needs">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">SHOP BY NEED</p><h2>依需求快速選購</h2><p>使用需求作為導購入口，避免導覽列同時塞入太多單一商品分類。</p></div>
+      <div class="need-grid">
+        <a class="need-card" href="products.html"><span class="need-icon">亮</span><h3>晶亮保養</h3><p>從日常使用情境開始瀏覽相關商品。</p></a>
+        <a class="need-card" href="products.html"><span class="need-icon">順</span><h3>順暢保養</h3><p>以需求分組，減少使用者理解商品分類的負擔。</p></a>
+        <a class="need-card" href="products.html"><span class="need-icon">行</span><h3>行動保養</h3><p>保留原品牌調性，改善資訊層級與閱讀順序。</p></a>
+        <a class="need-card" href="products.html"><span class="need-icon">美</span><h3>美妍保養</h3><p>商品卡尺寸統一，寬螢幕不再無限制放大。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><div class="section-heading"><p class="eyebrow">PROFESSIONAL REVIEW</p><h2>營養師、KOL 推薦</h2></div><article class="review"><div class="review-person"><div class="avatar"></div><div><b>專業營養師</b><small>推薦內容示意</small></div></div><p>此區保留原本一則大型推薦的呈現方式，但限制最大寬度與高度，避免整個區塊在桌機上佔據過多畫面。</p><div class="stars">★★★★★</div></article></div>
+  </section>
+
+  <section class="section soft">
+    <div class="container"><div class="section-heading"><p class="eyebrow">BRAND VIDEO</p><h2>認識 PMC 百醫生技</h2><p>影片區塊限制在 920px 以內，降低桌機全螢幕時的壓迫感。</p></div><div class="video-frame"><div class="play">▶</div></div></div>
+  </section>
+
+  <section class="section">
+    <div class="container"><div class="section-heading"><p class="eyebrow">HEALTH ARTICLES</p><h2>保健專欄</h2></div><div class="article-grid">
+      <article class="article-card"><a href="articles.html"><div class="article-image"></div><small>日常保健</small><h3>如何從日常習慣開始整理自己的營養補充需求？</h3><span>閱讀更多 →</span></a></article>
+      <article class="article-card"><a href="articles.html"><div class="article-image"></div><small>選購指南</small><h3>保健食品標示怎麼看？先從規格與使用方式開始</h3><span>閱讀更多 →</span></a></article>
+      <article class="article-card"><a href="articles.html"><div class="article-image"></div><small>品牌知識</small><h3>產品原料、製程與品質資訊可以如何分層呈現？</h3><span>閱讀更多 →</span></a></article>
+      <article class="article-card"><a href="articles.html"><div class="article-image"></div><small>常見問題</small><h3>商品頁資訊太長時，使用者最需要先看到哪些重點？</h3><span>閱讀更多 →</span></a></article>
+    </div></div>
+  </section>
+
+  <section class="section soft"><div class="container"><div class="confidence-grid"><div class="confidence-item"><div class="confidence-icon">源</div><b>源頭管理</b><span>以品牌品質資訊作為信任基礎</span></div><div class="confidence-item"><div class="confidence-icon">檢</div><b>品質把關</b><span>正式資訊仍需以公司文件為準</span></div><div class="confidence-item"><div class="confidence-icon">問</div><b>專業諮詢</b><span>保留客服與聯絡資訊入口</span></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>網站導覽</h4><p><a href="products.html">全部商品</a></p><p><a href="articles.html">保健專欄</a></p><p><a href="about.html">關於百醫</a></p></div><div><h4>聯絡資訊</h4><p>客服專線：0800-060-777</p><p>客服時間：週一至週五 09:00–12:00／13:00–18:00</p><p>目前為版面展示，不處理實際訂單與付款。</p></div><div><h4>Demo 說明</h4><p><a href="compare.html">商品頁長度對照</a></p><p>圖片不足處以純色示意。</p><p>尚未串接 CYBERBIZ。</p></div></div><div class="copyright">PMC 百醫生技官網版面復刻與優化 Demo</div></div></footer>
+<div class="toast" role="status"></div>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
